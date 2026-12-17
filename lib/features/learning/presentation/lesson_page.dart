@@ -193,8 +193,7 @@ class _LessonHero extends StatelessWidget {
             children: [
               const Text('فصل چهارم  •  اخلاق و تربیت اسلامی', style: TextStyle(color: MisbahColors.goldLight, fontSize: 11)),
               const Spacer(),
-              const Text('اعتماد، سرمایه‌ای
-برای زندگی', style: TextStyle(color: MisbahColors.ivory, fontSize: 23, height: 1.6, fontWeight: FontWeight.w700)),
+              const Text('اعتماد، سرمایه‌ای\\nبرای زندگی', style: TextStyle(color: MisbahColors.ivory, fontSize: 23, height: 1.6, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               Row(
                 children: [
