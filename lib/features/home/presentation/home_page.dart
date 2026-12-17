@@ -1,75 +1,107 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../learning/presentation/reader_page.dart';
-
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, required this.onContinue});
+  final VoidCallback onContinue;
   @override
   State<HomePage> createState() => _HomePageState();
 }
 class _HomePageState extends State<HomePage> {
   int _lastPage = 1;
+  static const _totalPages = 309;
   @override
   void initState() { super.initState(); _loadProgress(); }
   Future<void> _loadProgress() async {
     final prefs = await SharedPreferences.getInstance();
-    if (mounted) setState(() => _lastPage = prefs.getInt('last_read_page') ?? 1);
-  }
-  Future<void> _openReader({int? page}) async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ReaderPage(initialPage: page ?? _lastPage)));
-    _loadProgress();
+    if (mounted) setState(() => _lastPage = (prefs.getInt('last_read_page') ?? 1).clamp(1, _totalPages));
   }
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(child: CustomScrollView(slivers: [
-      SliverPadding(padding: const EdgeInsets.fromLTRB(22, 22, 22, 30), sliver: SliverList(delegate: SliverChildListDelegate([
-        Row(children: [
-          Container(width: 48, height: 48, decoration: BoxDecoration(color: MisbahColors.midnight, borderRadius: BorderRadius.circular(16), border: Border.all(color: MisbahColors.gold.withOpacity(.55))), child: const Icon(Icons.menu_book_rounded, color: MisbahColors.goldLight, size: 25)),
-          const SizedBox(width: 12),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('مِصباح', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 21)),
-            const Text('کتابخانه‌ای برای مطالعه و تأمل', style: TextStyle(color: MisbahColors.muted, fontSize: 11)),
-          ]),
-          const Spacer(), const Icon(Icons.wifi_off_rounded, color: MisbahColors.green),
-        ]),
-        const SizedBox(height: 34),
-        Container(height: 1, decoration: const BoxDecoration(gradient: LinearGradient(colors: [Colors.transparent, MisbahColors.gold, Colors.transparent]))),
-        const SizedBox(height: 34),
-        Text('مطالعه‌ای آرام، بی‌وقفه', style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 8),
-        const Text('متن اصلی کتاب، بدون خلاصه‌سازی یا محتوای افزوده؛ همیشه در دسترس و بدون نیاز به اینترنت.', style: TextStyle(color: MisbahColors.muted, height: 2)),
-        const SizedBox(height: 28),
-        Container(padding: const EdgeInsets.all(22), decoration: BoxDecoration(borderRadius: BorderRadius.circular(26), gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [MisbahColors.midnightSoft, MisbahColors.midnight]), boxShadow: [BoxShadow(color: MisbahColors.midnight.withOpacity(.15), blurRadius: 22, offset: const Offset(0, 12))]), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('کتاب همراه', style: TextStyle(color: MisbahColors.goldLight, fontSize: 12)),
-          const SizedBox(height: 18),
-          const Text('مصباح ۱', style: TextStyle(color: MisbahColors.ivory, fontSize: 28, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 6),
-          const Text('ویرایش سوم  •  ناشر: زمزم هدایت', style: TextStyle(color: Colors.white70, fontSize: 12)),
-          const SizedBox(height: 18),
-          Row(children: [
-            const Icon(Icons.auto_stories_rounded, color: MisbahColors.goldLight, size: 18),
-            const SizedBox(width: 8),
-            const Expanded(child: Text('نسخه کامل PDF • ۳۰۹ صفحه', style: TextStyle(color: Colors.white70, fontSize: 12))),
-            FilledButton(onPressed: () => _openReader(page: 1), style: FilledButton.styleFrom(backgroundColor: MisbahColors.gold, foregroundColor: MisbahColors.midnight), child: const Text('شروع مطالعه')),
-          ]),
+  Widget build(BuildContext context) {
+    final progress = _lastPage / _totalPages;
+    return Scaffold(body: SafeArea(child: RefreshIndicator(
+      onRefresh: _loadProgress,
+      child: CustomScrollView(physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [SliverPadding(padding: const EdgeInsets.fromLTRB(20,20,20,30),
+          sliver: SliverList(delegate: SliverChildListDelegate([
+            Row(children: [
+              Container(width: 48, height: 48,
+                decoration: BoxDecoration(color: MisbahColors.emerald,
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: MisbahColors.gold.withOpacity(.7))),
+                child: const Icon(Icons.menu_book_rounded, color: MisbahColors.goldLight, size: 26)),
+              const SizedBox(width: 12),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('مِصباح', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 22)),
+                const Text('کتابخانه‌ای برای مطالعه و تأمل',
+                  style: TextStyle(color: MisbahColors.muted, fontSize: 11)),
+              ])),
+              const Icon(Icons.wifi_off_rounded, color: MisbahColors.emeraldSoft),
+            ]),
+            const SizedBox(height: 30),
+            Text('به مطالعه بازگردید', style: Theme.of(context).textTheme.headlineMedium),
+            const SizedBox(height: 6),
+            Text('متن اصلی کتاب و نسخه PDF مرجع، بدون نیاز به اینترنت در دسترس شماست.',
+              style: Theme.of(context).textTheme.bodyMedium),
+            const SizedBox(height: 22),
+            Container(padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(24),
+                gradient: const LinearGradient(begin: Alignment.topRight,
+                  end: Alignment.bottomLeft,
+                  colors: [MisbahColors.emerald, MisbahColors.emeraldDeep]),
+                boxShadow: [BoxShadow(color: MisbahColors.emerald.withOpacity(.14),
+                  blurRadius: 22, offset: const Offset(0,10))]),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Row(children: [
+                  Icon(Icons.auto_stories_rounded, color: MisbahColors.goldLight),
+                  SizedBox(width: 8),
+                  Text('کتاب همراه', style: TextStyle(color: MisbahColors.goldLight, fontSize: 12)),
+                ]),
+                const SizedBox(height: 18),
+                const Text('مصباح ۱', style: TextStyle(color: MisbahColors.ivory,
+                  fontSize: 28, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 5),
+                const Text('ویرایش سوم • ناشر: زمزم هدایت',
+                  style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const SizedBox(height: 18),
+                Row(children: [
+                  const Expanded(child: Text('نسخه PDF • ۳۰۹ صفحه',
+                    style: TextStyle(color: Colors.white70, fontSize: 12))),
+                  FilledButton(onPressed: widget.onContinue,
+                    style: FilledButton.styleFrom(backgroundColor: MisbahColors.gold,
+                      foregroundColor: MisbahColors.emeraldDeep),
+                    child: const Text('مطالعه کتاب')),
+                ]),
+              ])),
+            const SizedBox(height: 18),
+            Card(color: MisbahColors.paper, child: InkWell(
+              borderRadius: BorderRadius.circular(18), onTap: widget.onContinue,
+              child: Padding(padding: const EdgeInsets.all(18), child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    const Icon(Icons.bookmark_added_outlined, color: MisbahColors.gold, size: 25),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text('ادامه مطالعه',
+                      style: Theme.of(context).textTheme.titleMedium)),
+                    const Icon(Icons.chevron_left_rounded, color: MisbahColors.muted),
+                  ]),
+                  const SizedBox(height: 12),
+                  Text('آخرین صفحه ثبت‌شده: $_lastPage از $_totalPages',
+                    style: Theme.of(context).textTheme.bodyMedium),
+                  const SizedBox(height: 10),
+                  ClipRRect(borderRadius: BorderRadius.circular(20),
+                    child: LinearProgressIndicator(value: progress, minHeight: 6,
+                      backgroundColor: MisbahColors.line, color: MisbahColors.gold)),
+                ])))),
+            const SizedBox(height: 20),
+            const Row(children: [
+              Icon(Icons.offline_pin_outlined, color: MisbahColors.emeraldSoft, size: 19),
+              SizedBox(width: 7),
+              Expanded(child: Text('کتاب پس از نصب، به‌صورت آفلاین قابل دسترسی است.',
+                style: TextStyle(color: MisbahColors.muted, fontSize: 11))),
+            ]),
+          ]))),
         ])),
-        const SizedBox(height: 22),
-        Material(color: MisbahColors.paper, borderRadius: BorderRadius.circular(20), child: InkWell(borderRadius: BorderRadius.circular(20), onTap: () => _openReader(), child: Padding(padding: const EdgeInsets.all(17), child: Row(children: [
-          const Icon(Icons.bookmark_added_outlined, color: MisbahColors.gold, size: 27),
-          const SizedBox(width: 13),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('ادامه مطالعه', style: TextStyle(fontWeight: FontWeight.w700, color: MisbahColors.ink)),
-            const SizedBox(height: 3),
-            Text('آخرین صفحه مطالعه‌شده: $_lastPage', style: const TextStyle(color: MisbahColors.muted, fontSize: 12)),
-          ])),
-          const Icon(Icons.chevron_left_rounded, color: MisbahColors.muted),
-        ])))),
-        const SizedBox(height: 30),
-        const Center(child: Text('✦  ❧  ✦', style: TextStyle(color: MisbahColors.gold, fontSize: 22))),
-        const SizedBox(height: 8),
-        const Center(child: Text('تمام صفحات کتاب داخل بسته برنامه قرار می‌گیرند و پس از نصب، بدون اینترنت در دسترس‌اند.', style: TextStyle(color: MisbahColors.muted, fontSize: 11))),
-      ]))),
-    ])),
-  );
+    )));
+  }
 }
