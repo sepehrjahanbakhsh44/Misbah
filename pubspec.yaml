@@ -24,6 +24,6 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/misbah_icon.jpg"
+  image_path: "assets/misbah_icon.png"
   adaptive_icon_background: "#004D36"
-  adaptive_icon_foreground: "assets/misbah_icon.jpg"
+  adaptive_icon_foreground: "assets/misbah_icon.png"
