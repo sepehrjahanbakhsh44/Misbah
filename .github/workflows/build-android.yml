@@ -67,8 +67,8 @@ jobs:
               manifest = file.read()
 
           updated, count = re.subn(
-              r'(<application\\b[^>]*\\bandroid:label=")[^"]*(")',
-              r'\\1مصباح\\2',
+              r'(<application\b[^>]*\bandroid:label=")[^"]*(")',
+              r'\1مصباح\2',
               manifest,
               count=1,
           )
