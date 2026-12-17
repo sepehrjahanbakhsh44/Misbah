@@ -33,17 +33,20 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Repair and normalize launcher image
+      - name: Validate and normalize launcher PNG
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-pil
           python3 - <<'PY'
-          from PIL import Image, ImageFile
-          ImageFile.LOAD_TRUNCATED_IMAGES = True
-          source = Image.open("assets/misbah_icon.jpg")
-          source.load()
-          source.convert("RGBA").save("assets/misbah_icon.png", format="PNG", optimize=True)
-          print("Recovered launcher image:", source.size)
+          from PIL import Image
+          path = "assets/misbah_icon.png"
+          with Image.open(path) as source:
+              source.load()
+              if source.format != "PNG":
+                  raise SystemExit("Launcher asset must be a valid PNG")
+              normalized = source.convert("RGBA")
+              normalized.save(path, format="PNG", optimize=True)
+              print("Validated launcher image:", normalized.size)
           PY
 
       - name: Generate launcher icons
