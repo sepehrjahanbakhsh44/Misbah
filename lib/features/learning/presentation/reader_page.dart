@@ -15,12 +15,12 @@ class _ReaderPageState extends State<ReaderPage> {
   int _pages = 309;
   int? _bookmark;
   static const _chapters = <(String, int)>[
-    ('فصل اول: احکام', 7),
-    ('فصل دوم: تاریخ اسلام', 59),
-    ('فصل سوم: حکومت اسلامی', 113),
-    ('فصل چهارم: اخلاق و تربیت اسلامی', 138),
-    ('فصل پنجم: آشنایی با انقلاب و نظام جمهوری اسلامی', 166),
-    ('فصل ششم: اصول عقاید شیعه', 208),
+    ('فصل اول: احکام', 19),
+    ('فصل دوم: تاریخ اسلام', 71),
+    ('فصل سوم: حکومت اسلامی', 125),
+    ('فصل چهارم: اخلاق و تربیت اسلامی', 150),
+    ('فصل پنجم: آشنایی با انقلاب و نظام جمهوری اسلامی', 178),
+    ('فصل ششم: اصول عقاید شیعه', 220),
   ];
   @override
   void initState() {
@@ -53,7 +53,7 @@ class _ReaderPageState extends State<ReaderPage> {
     showModalBottomSheet<void>(context: context, backgroundColor: MisbahColors.paper, showDragHandle: true, builder: (context) => SafeArea(child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(16, 4, 16, 20), children: [
       const Padding(padding: EdgeInsets.all(12), child: Text('فهرست فصل‌ها', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
       for (final chapter in _chapters)
-        ListTile(title: Text(chapter.$1), subtitle: Text('صفحه چاپی ${chapter.$2 + 11}'), trailing: const Icon(Icons.chevron_left_rounded), onTap: () {
+        ListTile(title: Text(chapter.$1), subtitle: Text('صفحه چاپی ${chapter.$2 - 1}'), trailing: const Icon(Icons.chevron_left_rounded), onTap: () {
           Navigator.pop(context);
           _controller.jumpToPage(chapter.$2);
           setState(() => _page = chapter.$2);

@@ -68,7 +68,7 @@ class _HomePageState extends State<HomePage> {
         const SizedBox(height: 30),
         const Center(child: Text('✦  ❧  ✦', style: TextStyle(color: MisbahColors.gold, fontSize: 22))),
         const SizedBox(height: 8),
-        const Center(child: Text('متن کتاب به‌صورت آفلاین در برنامه قرار می‌گیرد.', style: TextStyle(color: MisbahColors.muted, fontSize: 11))),
+        const Center(child: Text('تمام صفحات کتاب داخل بسته برنامه قرار می‌گیرند و پس از نصب، بدون اینترنت در دسترس‌اند.', style: TextStyle(color: MisbahColors.muted, fontSize: 11))),
       ]))),
     ])),
   );
