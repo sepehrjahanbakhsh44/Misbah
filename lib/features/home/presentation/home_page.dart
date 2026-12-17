@@ -41,7 +41,7 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 30),
             Text('به مطالعه بازگردید', style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 6),
-            Text('متن اصلی کتاب و نسخه PDF مرجع، بدون نیاز به اینترنت در دسترس شماست.',
+            Text('نسخه PDF مرجع کتاب، بدون نیاز به اینترنت در دسترس است. متن بازآرایی‌شده پس از استخراج و بازبینی به برنامه افزوده خواهد شد.',
               style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 22),
             Container(padding: const EdgeInsets.all(22),
