@@ -33,20 +33,51 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Validate and normalize launcher PNG
+      - name: Validate and prepare launcher icon
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-pil
           python3 - <<'PY'
           from PIL import Image
-          path = "assets/misbah_icon.png"
-          with Image.open(path) as source:
+          import re
+
+          source_path = "assets/misbah_icon.png"
+          output_path = "assets/misbah_icon_scaled.png"
+
+          with Image.open(source_path) as source:
               source.load()
               if source.format != "PNG":
                   raise SystemExit("Launcher asset must be a valid PNG")
-              normalized = source.convert("RGBA")
-              normalized.save(path, format="PNG", optimize=True)
-              print("Validated launcher image:", normalized.size)
+              original = source.convert("RGBA")
+              width, height = original.size
+              resized = original.resize(
+                  (round(width * 0.85), round(height * 0.85)),
+                  Image.Resampling.LANCZOS,
+              )
+              canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+              canvas.alpha_composite(
+                  resized,
+                  ((width - resized.width) // 2, (height - resized.height) // 2),
+              )
+              canvas.save(output_path, format="PNG", optimize=True)
+              print("Prepared launcher icon:", original.size, "->", resized.size)
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as file:
+              manifest = file.read()
+
+          updated, count = re.subn(
+              r'(<application\\b[^>]*\\bandroid:label=")[^"]*(")',
+              r'\\1مصباح\\2',
+              manifest,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("Could not set Android launcher label in AndroidManifest.xml")
+
+          with open(manifest_path, "w", encoding="utf-8") as file:
+              file.write(updated)
+          print("Set Android launcher label to: مصباح")
           PY
 
       - name: Generate launcher icons
