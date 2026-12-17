@@ -53,7 +53,7 @@ class _HomePageState extends State<HomePage> {
             const Expanded(child: Text('نسخه کامل PDF • ۳۰۹ صفحه', style: TextStyle(color: Colors.white70, fontSize: 12))),
             FilledButton(onPressed: () => _openReader(page: 1), style: FilledButton.styleFrom(backgroundColor: MisbahColors.gold, foregroundColor: MisbahColors.midnight), child: const Text('شروع مطالعه')),
           ]),
-        ]),
+        ])),
         const SizedBox(height: 22),
         Material(color: MisbahColors.paper, borderRadius: BorderRadius.circular(20), child: InkWell(borderRadius: BorderRadius.circular(20), onTap: () => _openReader(), child: Padding(padding: const EdgeInsets.all(17), child: Row(children: [
           const Icon(Icons.bookmark_added_outlined, color: MisbahColors.gold, size: 27),
