@@ -33,11 +33,18 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Normalize launcher image
+      - name: Repair and normalize launcher image
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick
-          magick assets/misbah_icon.jpg -strip -define png:color-type=2 assets/misbah_icon.png
+          sudo apt-get install -y python3-pil
+          python3 - <<'PY'
+          from PIL import Image, ImageFile
+          ImageFile.LOAD_TRUNCATED_IMAGES = True
+          source = Image.open("assets/misbah_icon.jpg")
+          source.load()
+          source.convert("RGBA").save("assets/misbah_icon.png", format="PNG", optimize=True)
+          print("Recovered launcher image:", source.size)
+          PY
 
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
