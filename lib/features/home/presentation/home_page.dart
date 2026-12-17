@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../learning/presentation/lesson_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -243,7 +244,13 @@ class _FeaturedCard extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               FilledButton.icon(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const LessonPage(),
+                    ),
+                  );
+                },
                 style: FilledButton.styleFrom(
                   backgroundColor: MisbahColors.gold,
                   foregroundColor: MisbahColors.midnight,
