@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "book_id": "mesbah_1",
+  "edition": "3",
+  "language": "fa",
+  "content_status": "awaiting_transcription_and_editorial_review",
+  "source_asset": "assets/books/mesbah1-book.pdf",
+  "chapters": [
+    {"id":"chapter_01","title":"احکام","order":1,"source_page_start":19,"blocks":[]},
+    {"id":"chapter_02","title":"تاریخ اسلام","order":2,"source_page_start":71,"blocks":[]},
+    {"id":"chapter_03","title":"حکومت اسلامی","order":3,"source_page_start":125,"blocks":[]},
+    {"id":"chapter_04","title":"اخلاق و تربیت اسلامی","order":4,"source_page_start":150,"blocks":[]},
+    {"id":"chapter_05","title":"آشنایی با انقلاب و نظام جمهوری اسلامی","order":5,"source_page_start":178,"blocks":[]},
+    {"id":"chapter_06","title":"اصول عقاید شیعه","order":6,"source_page_start":220,"blocks":[]}
+  ],
+  "block_contract": {
+    "id":"stable_unique_id",
+    "type":"paragraph_or_heading_or_quote",
+    "text":"editorially_verified_original_text",
+    "source_page_start":1,
+    "source_page_end":1
+  }
+}

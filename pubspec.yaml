@@ -20,6 +20,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/books/mesbah1-book.pdf
+    - assets/content/mesbah1.json
   fonts:
     - family: Vazirmatn
       fonts:
@@ -29,5 +30,5 @@ flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/misbah_icon_scaled.png"
-  adaptive_icon_background: "#004D36"
+  adaptive_icon_background: "#173D35"
   adaptive_icon_foreground: "assets/misbah_icon_scaled.png"
