@@ -26,9 +26,9 @@ jobs:
       - name: Download offline book and Persian font
         run: |
           mkdir -p assets/books assets/fonts
-          curl --fail --location --retry 4 --retry-delay 3 https://www.serajnet.org/v/books/files/mesbah1-book.pdf --output assets/books/mesbah1-book.pdf
-          curl --fail --location --retry 4 --retry-delay 3 https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Regular.ttf --output assets/fonts/Vazirmatn-Regular.ttf
-          curl --fail --location --retry 4 --retry-delay 3 https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/OFL.txt --output assets/fonts/OFL.txt
+          curl --fail --location --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 600 --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' https://www.serajnet.org/v/books/files/mesbah1-book.pdf --output assets/books/mesbah1-book.pdf
+          curl --fail --location --retry 4 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 180 https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Regular.ttf --output assets/fonts/Vazirmatn-Regular.ttf
+          curl --fail --location --retry 4 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 180 https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/OFL.txt --output assets/fonts/OFL.txt
           file assets/books/mesbah1-book.pdf
           test "$(head -c 4 assets/books/mesbah1-book.pdf)" = "%PDF"
           test -s assets/fonts/Vazirmatn-Regular.ttf
