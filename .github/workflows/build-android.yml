@@ -33,6 +33,12 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
+      - name: Normalize launcher image
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          magick assets/misbah_icon.jpg -strip -define png:color-type=2 assets/misbah_icon.png
+
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
 
